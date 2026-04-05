@@ -1,0 +1,48 @@
+<section class="insert-container">
+  <h1>Add New Course</h1>
+
+  <form (ngSubmit)="onSubmit()" #courseForm="ngForm" class="course-form shadow-card">
+    <div class="form-group">
+      <label for="title">Course Title:</label>
+      <input type="text" id="title" name="title" [(ngModel)]="newCourse.title" required placeholder="Enter course title" />
+    </div>
+
+    <div class="form-group">
+      <label for="instructor">Instructor:</label>
+      <input type="text" id="instructor" name="instructor" [(ngModel)]="newCourse.instructor" required placeholder="Enter instructor name" />
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category:</label>
+      <select id="category" name="catId" [(ngModel)]="newCourse.catId" required>
+        <option value="0" disabledSelected>Select Category</option>
+        @for (cat of categories; track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group row">
+      <div class="col">
+        <label for="price">Price:</label>
+        <input type="number" id="price" name="price" [(ngModel)]="newCourse.price" required min="0" />
+      </div>
+      <div class="col">
+        <label for="seats">Seats:</label>
+        <input type="number" id="seats" name="seats" [(ngModel)]="newCourse.seats" required min="0" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Image URL (Optional):</label>
+      <input type="text" id="image" name="Image" [(ngModel)]="newCourse.Image" placeholder="Enter image URL" />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="submit-btn" [disabled]="!courseForm.form.valid">
+        Create Course
+      </button>
+      <button type="button" class="cancel-btn" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</section>
