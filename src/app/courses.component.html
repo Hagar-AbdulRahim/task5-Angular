@@ -1,0 +1,52 @@
+<section class="courses-container">
+  <h2>Course Management</h2>
+
+
+
+  @if (filteredCourses.length > 0) {
+    <div class="course-grid">
+      @for (course of filteredCourses; track course.id) {
+        <article
+          class="course-card"
+          [ngClass]="{ full: course.seats === 0 }"
+          [ngStyle]="{
+            borderColor: course.seats === 0 ? '#d32f2f' : '#1976d2',
+            background: course.seats === 0 ? '#fff3f3' : '#f4f9ff',
+          }"
+        >
+          <img [src]="course.Image" [alt]="course.title" class="course-image" />
+
+          <div class="course-inner">
+            <h3>{{ course.title }}</h3>
+            <p>Instructor: {{ course.instructor }}</p>
+            <p>Category: {{ course.category }}</p>
+            <p>Original Price: {{ course.price | currency }}</p> <!-- استخدمت ال currency -->
+            <p style="color: green; font-weight: bold;">
+             price after discount (10%): {{ course.price | discount | currency }}  
+            </p>
+            <p>Course Date: {{ courseDate | date:'fullDate' }}</p> <!-- استخدمت ال date -->
+            <p>Seats: {{ course.seats }}</p>
+
+            @if (course.seats === 0) {
+              <p class="status status-full">Course Full</p>
+            }
+
+            @if (course.seats > 0 && course.seats <= 2) {
+              <p class="status status-almost">Almost Full</p>
+            }
+
+            <button (click)="register(course)" [disabled]="course.seats === 0" appDisableAfterClick class="register-btn">
+              Register
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <p class="empty-state">No courses found in this category.</p>
+  }
+
+  <hr style="margin: 40px 0; border: 1px solid #ddd;">
+
+ 
+</section>

@@ -1,0 +1,26 @@
+<div class="order-container">
+  <h1>Course Order System</h1>
+
+  <section class="filter-section">
+    <label for="category-select">Filter by Category (Parent):</label>
+    <select id="category-select" [(ngModel)]="selectedCatId" class="category-select">
+      <option [ngValue]="0">All Categories</option>
+
+      @for (category of categories; track category.id) {
+        <option [ngValue]="category.id">{{ category.name }}</option>
+      }
+    </select>
+  </section>
+
+  <div class="summary-card">
+    <h3>Order Summary</h3>
+    <p>Total Price: <strong>{{ totalOrderPrice | currency }}</strong></p>
+  </div>
+
+  <hr>
+
+  <app-courses 
+    [selectedCatId]="selectedCatId" 
+    (onCourseRegistered)="updateTotal($event)">
+  </app-courses>
+</div>
